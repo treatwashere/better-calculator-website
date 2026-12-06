@@ -6,14 +6,7 @@
   <title>Better Calculator</title>
   <meta name="description" content="A beautifully refined calculator for the web: Basic, Scientific, Convert and Maths Notes modes with history, light and dark themes." />
   <meta name="theme-color" content="#000000" />
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem('calc.theme');
-        document.documentElement.dataset.theme = t ? JSON.parse(t) : 'dark';
-      } catch (e) { document.documentElement.dataset.theme = 'dark'; }
-    })();
-  </script>
+  <script src="theme-init.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />

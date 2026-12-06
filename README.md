@@ -13,6 +13,15 @@ npm start            # serves on http://localhost:4173
 npm test             # engine unit tests (Node 18+)
 ```
 
+## Deploy to Vercel
+
+`vercel.json` deploys the folder as a static site with no install or build step. It also turns on clean URLs and sets security headers (including a strict Content-Security-Policy) and cache headers. `.vercelignore` keeps the tests and Node tooling out of the deployment.
+
+- **Dashboard:** import the repository at vercel.com/new and keep the default settings.
+- **CLI:** run `npx vercel` for a preview deployment, or `npx vercel --prod` for production.
+
+If you add a third-party script, font or API, add its host to the `Content-Security-Policy` header in `vercel.json`.
+
 ## Features
 
 - **Theme:** Dark (default) and Light palettes. The choice is saved between visits.
@@ -28,6 +37,8 @@ npm test             # engine unit tests (Node 18+)
 | File | Purpose |
 | --- | --- |
 | `index.html` | Page structure |
+| `theme-init.js` | Applies the saved theme before first paint |
+| `vercel.json` | Vercel static hosting config and headers |
 | `styles.css` | Themes, layout, animations |
 | `engine.js` | Safe tokenizer/evaluator (no `eval`) used by the keypad and Maths Notes |
 | `app.js` | UI state, modes, history, converter, notes |
