@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Better Calculator</title>
+  <meta name="description" content="A beautifully refined calculator for the web: Basic, Scientific, Convert and Maths Notes modes with history, light and dark themes." />
+  <meta name="theme-color" content="#000000" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('calc.theme');
+        document.documentElement.dataset.theme = t ? JSON.parse(t) : 'dark';
+      } catch (e) { document.documentElement.dataset.theme = 'dark'; }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23000'/%3E%3Ccircle cx='20' cy='22' r='7' fill='%235C5C5F'/%3E%3Ccircle cx='44' cy='22' r='7' fill='%23FF9F0A'/%3E%3Ccircle cx='20' cy='44' r='7' fill='%232B2B2E'/%3E%3Ccircle cx='44' cy='44' r='7' fill='%23FF9F0A'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Better Calculator home">
+      <span class="brand-mark" aria-hidden="true">
+        <i></i><i></i><i></i><i class="o"></i>
+      </span>
+      <span class="brand-name">Better Calculator</span>
+    </a>
+
+    <div class="theme-control">
+      <span class="theme-label" id="themeLabel">Dark</span>
+      <button class="theme-switch" id="themeSwitch" role="switch" aria-checked="true" aria-labelledby="themeLabel" title="Toggle light / dark mode">
+        <svg class="ts-icon ts-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="ts-icon ts-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+        <span class="ts-knob"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="showcase" aria-label="Calculator">
+      <div class="device">
+        <div class="calc" id="calc" data-mode="basic">
+          <!-- Top navigation -->
+          <nav class="calc-nav">
+            <button class="nav-btn" id="historyBtn" aria-label="Open calculation history" aria-haspopup="dialog" title="History">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v4h4"/><path d="M12 7.5V12l3 2"/></svg>
+            </button>
+            <button class="nav-btn" id="modeBtn" aria-label="Switch calculator mode" aria-haspopup="menu" aria-expanded="false" title="Mode">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="2.5" width="15" height="19" rx="3.5"/><rect x="7.5" y="5.5" width="9" height="4" rx="1"/><circle cx="8.5" cy="13.5" r=".6"/><circle cx="12" cy="13.5" r=".6"/><circle cx="15.5" cy="13.5" r=".6"/><circle cx="8.5" cy="17.5" r=".6"/><circle cx="12" cy="17.5" r=".6"/><circle cx="15.5" cy="17.5" r=".6"/></svg>
+            </button>
+          </nav>
+
+          <!-- Mode switcher menu -->
+          <div class="menu-catcher" id="menuCatcher" hidden></div>
+          <div class="mode-menu" id="modeMenu" role="menu" aria-label="Calculator modes" hidden>
+            <button class="mode-item" role="menuitemradio" data-mode="basic">
+              <svg class="mi-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+              <span>Basic</span>
+              <svg class="mi-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="2.5" width="15" height="19" rx="3.5"/><rect x="7.5" y="5.5" width="9" height="4" rx="1"/><path d="M8.5 14h0M12 14h0M15.5 14h0M8.5 18h0M12 18h0M15.5 18h0"/></svg>
+            </button>
+            <button class="mode-item" role="menuitemradio" data-mode="scientific">
+              <svg class="mi-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+              <span>Scientific</span>
+              <svg class="mi-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 13h3l3 7 4.5-16H21.5"/><path d="M14.5 10l5 6M19.5 10l-5 6"/></svg>
+            </button>
+            <button class="mode-item" role="menuitemradio" data-mode="notes">
+              <svg class="mi-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+              <span>Maths Notes</span>
+              <svg class="mi-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4H6.5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5.5"/><path d="M17.8 3.2a2 2 0 0 1 2.9 2.9L12.5 14.3l-3.7.9.9-3.7z"/></svg>
+            </button>
+            <button class="mode-item" role="menuitemradio" data-mode="convert">
+              <svg class="mi-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+              <span>Convert</span>
+              <svg class="mi-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V4M8 4 4.5 7.5M8 4l3.5 3.5"/><path d="M16 4v16m0 0-3.5-3.5M16 20l3.5-3.5"/></svg>
+            </button>
+          </div>
+
+          <!-- Standard display -->
+          <div class="display" id="display" aria-live="polite">
+            <div class="rad-ind" id="radInd" hidden>Rad</div>
+            <div class="mem-ind" id="memInd" hidden>M</div>
+            <div class="preview" id="preview"></div>
+            <div class="main-display" id="mainDisplay">0</div>
+          </div>
+
+          <!-- Converter display -->
+          <div class="converter" id="converter" aria-live="polite">
+            <div class="conv-cats" role="tablist" aria-label="Conversion type" id="convCats"></div>
+            <div class="conv-body">
+              <button class="conv-swap" id="convSwap" aria-label="Swap units" title="Swap">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V4M8 4 4.5 7.5M8 4l3.5 3.5"/><path d="M16 4v16m0 0-3.5-3.5M16 20l3.5-3.5"/></svg>
+              </button>
+              <div class="conv-rows">
+                <div class="conv-row conv-from">
+                  <label class="unit-pick">
+                    <span class="unit-label" id="fromLabel">EUR</span>
+                    <svg class="unit-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+                    <select id="fromUnit" aria-label="Convert from"></select>
+                  </label>
+                  <div class="conv-value" id="convFrom">0</div>
+                </div>
+                <div class="conv-divider"></div>
+                <div class="conv-row conv-to">
+                  <label class="unit-pick">
+                    <span class="unit-label" id="toLabel">GBP</span>
+                    <svg class="unit-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+                    <select id="toUnit" aria-label="Convert to"></select>
+                  </label>
+                  <div class="conv-value muted" id="convTo">0</div>
+                </div>
+              </div>
+            </div>
+            <div class="conv-note" id="convNote">Indicative rates</div>
+          </div>
+
+          <!-- Keypad -->
+          <div class="keypad" id="keypad">
+            <div class="sci-wrap" id="sciWrap">
+              <div class="sci-grid" id="sciGrid"></div>
+            </div>
+            <div class="basic-grid" id="basicGrid"></div>
+          </div>
+
+          <!-- Maths Notes -->
+          <div class="notes" id="notes">
+            <div class="notes-list-view" id="notesListView">
+              <div class="notes-head">
+                <h2>Maths Notes</h2>
+                <p id="notesCount">0 Notes</p>
+              </div>
+              <div class="notes-scroll" id="notesScroll"></div>
+              <div class="notes-bottom">
+                <label class="search-field">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+                  <input id="notesSearch" type="search" placeholder="Search" autocomplete="off" aria-label="Search notes" />
+                  <button class="mic-btn" id="micBtn" type="button" aria-label="Search by voice" title="Search by voice">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
+                  </button>
+                </label>
+                <button class="compose-btn" id="composeBtn" aria-label="New maths note" title="New note">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4H6.5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5.5"/><path d="M17.8 3.2a2 2 0 0 1 2.9 2.9L12.5 14.3l-3.7.9.9-3.7z"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="note-editor-view" id="noteEditorView" hidden>
+              <div class="editor-bar">
+                <button class="text-btn back-btn" id="noteBack">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+                  Notes
+                </button>
+                <span class="editor-date" id="noteDate"></span>
+                <button class="icon-btn" id="noteDelete" aria-label="Delete note" title="Delete note">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></svg>
+                </button>
+              </div>
+              <div class="editor-scroll" id="editorScroll">
+                <div class="editor-wrap">
+                  <div class="note-mirror" id="noteMirror" aria-hidden="true"></div>
+                  <textarea id="noteInput" spellcheck="false" autocomplete="off" aria-label="Note" placeholder="Title&#10;Type an equation, e.g. 500 * 10 ="></textarea>
+                </div>
+              </div>
+              <p class="editor-hint">Add “=” to solve · define variables like <code>price = 20</code></p>
+            </div>
+          </div>
+
+          <!-- History bottom sheet -->
+          <div class="sheet-backdrop" id="sheetBackdrop"></div>
+          <div class="sheet" id="historySheet" role="dialog" aria-modal="true" aria-label="Calculation history" aria-hidden="true">
+            <div class="sheet-grab" id="sheetGrab">
+              <span class="grab-handle" aria-hidden="true"></span>
+              <div class="sheet-head">
+                <button class="text-btn" id="histEdit">Edit</button>
+                <h3>History</h3>
+                <button class="text-btn strong" id="histDone">Done</button>
+              </div>
+            </div>
+            <div class="sheet-body" id="histBody"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <p class="eyebrow">Better Calculator for the web</p>
+      <h1>Everyday maths,<br />beautifully refined.</h1>
+      <p class="lede">Basic and scientific calculations, live currency and unit conversion, and Maths Notes that solve as you type. Right in your browser.</p>
+
+      <div class="promo-card">
+        <div class="promo-icons">
+          <span class="store-icon appstore" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M19.6 13.5 30.8 33M28.4 13.5 17.2 33M12.5 28.2h23" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>
+          </span>
+          <span class="store-icon play" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M14 10.5 29 24 14 37.5c-.6-.3-1-1-1-1.8V12.3c0-.8.4-1.5 1-1.8z" fill="#00D7FE"/>
+              <path d="m29 24 5-4.6 4.6 2.6c1.5.9 1.5 3 0 3.9L34 28.6z" fill="#FFCE00"/>
+              <path d="M14 37.5 29 24l5 4.6-17.6 9.9c-.9.5-1.8.5-2.4-1z" fill="#FF3A44"/>
+              <path d="M14 10.5c.6-1.5 1.5-1.5 2.4-1L34 19.4 29 24z" fill="#00F076"/>
+            </svg>
+          </span>
+          <span class="soon-pill">Coming Soon</span>
+        </div>
+        <h2>iOS &amp; Android Mobile Apps Coming Soon</h2>
+        <p>Stay tuned for the native experience.</p>
+        <div class="store-badges">
+          <span class="store-badge">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.9-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.2.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.5 1.3-2.6-.1 0-2.5-.9-2.5-3.7zM14.2 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3z" fill="currentColor"/></svg>
+            <span><small>Coming soon on the</small>App Store</span>
+          </span>
+          <span class="store-badge">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 3.2 13.4 12l-8.8 8.8c-.4-.2-.6-.6-.6-1.1V4.3c0-.5.2-.9.6-1.1z" fill="#00D7FE"/><path d="m13.4 12 2.9-2.9 3.3 1.9c.9.5.9 1.6 0 2.1l-3.3 1.9z" fill="#FFCE00"/><path d="M4.6 20.8 13.4 12l2.9 2.9-10.4 6c-.5.3-1 .2-1.3-.1z" fill="#FF3A44"/><path d="M4.6 3.2c.3-.3.8-.4 1.3-.1l10.4 6L13.4 12z" fill="#00F076"/></svg>
+            <span><small>Coming soon on</small>Google Play</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="shortcuts">
+        <h3>Keyboard shortcuts</h3>
+        <ul>
+          <li><span><kbd>0</kbd>–<kbd>9</kbd> <kbd>.</kbd></span>Numbers</li>
+          <li><span><kbd>+</kbd> <kbd>−</kbd> <kbd>*</kbd> <kbd>/</kbd></span>Operators</li>
+          <li><span><kbd>Enter</kbd></span>Equals</li>
+          <li><span><kbd>⌫</kbd></span>Delete digit</li>
+          <li><span><kbd>Esc</kbd></span>All clear</li>
+          <li><span><kbd>%</kbd> <kbd>(</kbd> <kbd>)</kbd> <kbd>^</kbd></span>More</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 Better Calculator</span>
+    <span class="dot">·</span>
+    <span>Inspired by the iOS Calculator. Not affiliated with Apple or Google.</span>
+  </footer>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

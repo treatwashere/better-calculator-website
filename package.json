@@ -1,0 +1,10 @@
+{
+  "name": "better-calculator-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An iOS-inspired calculator web app: Basic, Scientific, Convert and Maths Notes modes.",
+  "scripts": {
+    "start": "npx --yes serve -l 4173 .",
+    "test": "node --test tests/engine.test.js"
+  }
+}
